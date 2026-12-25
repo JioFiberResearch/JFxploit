@@ -14,8 +14,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
-Shared session helper for post-auth exploits.
-Returns (session_cookie, csrf_token) on success, None on failure.
+Shared post-auth session helpers for the web UI and Mesh API.
 """
 import re
 
@@ -49,3 +48,27 @@ def get_session(target: Target) -> tuple[str, str] | None:
         return (cookie, token)
     except httpx.RequestError:
         return None
+
+
+def get_mesh_uid(target: Target) -> str | None:
+    """Log in to the Mesh API and return the uid cookie value, or None."""
+    try:
+        resp = httpx.post(
+            f"{target.base_url}/meshApi.cgi?meshApi=1&meshRequest=SET_CGI",
+            headers={
+                "Content-Type": "application/json",
+                "RequestMethod": "Login",
+            },
+            json={
+                "Admin_Name": target.username,
+                "Admin_Password": target.password,
+            },
+            timeout=10,
+        )
+        data = resp.json()
+    except (httpx.RequestError, ValueError):
+        return None
+    if not isinstance(data, dict) or data.get("Result") != "OK":
+        return None
+    uid = data.get("uid")
+    return uid if isinstance(uid, str) and uid else None

@@ -29,10 +29,6 @@ class ActionType(str, Enum):
 
 class ExploitID(str, Enum):
     F01 = "f01"
-    F02 = "f02"
-    F04 = "f04"
-    F05 = "f05"
-    F06 = "f06"
     AUTO = "auto"
 
 
@@ -42,6 +38,9 @@ class Target:
     port: int = 80
     username: str = "superadmin"
     password: str = "87jMB=DU"
+    callback_host: Optional[str] = None
+    callback_port: int = 0
+    helper_path: str = "/tmp/etc/init.d/rcS"
 
     @property
     def base_url(self) -> str:

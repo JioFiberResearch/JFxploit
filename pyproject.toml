@@ -1,7 +1,7 @@
 [project]
 name = "jfxploit"
 version = "0.1.0"
-description = "CLI toolkit for JCOW414 router exploitation"
+description = "CLI toolkit for JCO4032 R2.61 router exploitation"
 readme = "README.md"
 license = {file = "LICENSE.md"}
 requires-python = ">=3.11"
@@ -17,3 +17,9 @@ jfxploit = "jfxploit.cli:app"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::pytest.PytestRemovedIn10Warning",
+]
